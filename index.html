@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Juggle Dude</title>
+<meta name="claude:search" content="A website for editing football juggling videos. Upload a clip and it finds the ball in every frame, then swap the ball for another, add effects like fire or water, count the touches, add sound, follow the ball with the camera and export an MP4. Yellow landing page with a live juggler and a dark video editor with a timeline. Also known as a ball changer, soccer juggling video editor or keepie-uppie counter.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,800;0,900;1,900&family=Baloo+2:wght@700;800&family=Bangers&family=Bebas+Neue&family=Gochi+Hand&family=Inter:wght@400;500;600;700;800&family=Pacifico&family=Permanent+Marker&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="home">
+  <header class="nav">
+    <a class="logo" href="#top"><img src="a/ball_classic.webp" alt="" width="32" height="32">Juggle Dude</a>
+    <nav><a href="#balls">Balls</a><a href="#effects">Effects</a><a href="#how">How it works</a></nav>
+    <button class="btn ink" data-pick>Upload video</button>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="hero">
+      <div class="say">
+        <h1>Change the ball in your juggling video</h1>
+        <p>Upload a clip. The site finds the ball in every frame, so you can swap it, set it on fire, count your touches and export the finished video.</p>
+        <button class="drop" id="drop" data-pick>
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          <span><b>Upload a video</b><small>or drop it here. MP4, MOV or WebM</small></span>
+        </button>
+        <button class="link" id="trysample">No clip at hand? Try the sample</button>
+      </div>
+      <div class="live">
+        <canvas id="live" role="img" aria-label="A player juggling a football. The ball changes when you pick another one."></canvas>
+        <div class="picks" id="picks" role="group" aria-label="Ball on the player"></div>
+      </div>
+    </section>
+
+    <section class="balls" id="balls">
+      <h2>19 balls to swap in</h2>
+      <p>Tap one to see it in the sample video.</p>
+      <div id="ballgrid"></div>
+    </section>
+
+    <section class="effects" id="effects">
+      <h2>16 effects that follow the ball</h2>
+      <p>They trail the ball’s real path and burst on every touch.</p>
+      <div id="fxgrid"></div>
+    </section>
+
+    <section class="counts">
+      <h2>Touches counted for you</h2>
+      <p>Pick one of 12 counters and drag it anywhere on the video. Missed a touch? Add it on the timeline.</p>
+      <div id="ctgrid"></div>
+    </section>
+
+    <section class="how" id="how">
+      <h2>From raw clip to finished video</h2>
+      <ol>
+        <li><img src="media/step1.webp" alt="A plain video frame of a player juggling" width="480" height="600" loading="lazy"><h3>Upload</h3><p>Pick a clip where the ball stays in view. It is edited in your browser and never sent anywhere.</p></li>
+        <li><img src="media/step2.webp" alt="The same frame with the ball outlined and its path drawn" width="480" height="600" loading="lazy"><h3>The ball is found</h3><p>A YOLO model checks every frame for the ball and its size. If it slips, drag the ring back onto the ball.</p></li>
+        <li><img src="media/step3.webp" alt="The same frame with a gold ball on fire and a touch counter" width="480" height="600" loading="lazy"><h3>Export</h3><p>Choose the ball, effect, counter, sound and shape, then save an MP4 ready to post.</p></li>
+      </ol>
+    </section>
+
+    <section class="facts">
+      <h2>Good to know</h2>
+      <dl>
+        <div><dt>What films best</dt><dd>One ball, good light, phone held still. Fast shots and a ball hidden behind a leg are the hard parts.</dd></div>
+        <div><dt>Length</dt><dd>Up to 60 seconds at a time. For a longer clip, you choose which part to edit.</dd></div>
+        <div><dt>Browsers</dt><dd>A recent Chrome, Edge or Safari. Some iPhone clips are HEVC, which not every computer can open.</dd></div>
+      </dl>
+      <button class="btn ink big" data-pick>Upload video</button>
+    </section>
+  </main>
+  <footer><span class="logo"><img src="a/ball_classic.webp" alt="" width="28" height="28">Juggle Dude</span><p>Ball detection by <a href="https://github.com/Megvii-BaseDetection/YOLOX">YOLOX</a>, video export by <a href="https://mediabunny.dev">Mediabunny</a>, sounds made with earshot.</p></footer>
+</div>
+
+<div id="editor" hidden>
+  <header class="bar">
+    <button class="ic" id="exit" aria-label="Close the editor"></button>
+    <span id="fname"></span>
+    <button class="ic" id="undo" aria-label="Undo"></button><button class="ic" id="redo" aria-label="Redo"></button>
+    <button class="btn accent" id="export">Export</button>
+  </header>
+  <div class="work">
+    <div class="stage" id="stage"><canvas id="view"></canvas><div class="ring" id="ring" hidden><i></i></div><button class="chip" id="orig">Hold for original</button><p class="tip" id="tip" role="status"></p></div>
+    <div class="deck">
+      <div class="keys">
+        <button class="ic" id="play" aria-label="Play"></button><span id="time">0:00.0</span>
+        <button class="ic" id="prev" aria-label="Previous frame"></button><button class="ic" id="next" aria-label="Next frame"></button><u></u>
+        <button class="chip" id="addt">Add touch</button><button class="chip" id="fix" aria-pressed="false">Fix ball</button>
+      </div>
+      <div class="fixbar" id="fixbar" hidden><p>Drag the ring onto the ball. Pull its handle to resize.</p><button class="chip" id="gone">No ball here</button><button class="chip" id="unfix">Undo this frame</button></div>
+      <canvas id="line" tabindex="0" role="slider" aria-label="Timeline. Arrow keys step one frame" aria-valuemin="0"></canvas>
+    </div>
+  </div>
+  <aside class="panel"><div class="tabs" id="tabs" role="tablist"></div><div class="opts" id="opts"></div></aside>
+  <div class="over" id="busy" hidden><div class="sheet"><h2 id="bt">Opening your video</h2><canvas id="film" width="960" height="96"></canvas><div class="prog"><i id="bp"></i></div><p id="bs"></p><button class="btn" id="bcancel">Cancel</button></div></div>
+  <div class="over" id="cut" hidden><div class="sheet"><h2>Which part?</h2><p id="cuts"></p><video id="cutv" playsinline muted preload="auto"></video><input type="range" id="cutr" min="0" value="0" step="0.100" aria-label="Start of the part to edit"><div class="two"><button class="btn" id="cutx">Cancel</button><button class="btn accent" id="cutok">Use this part</button></div></div></div>
+  <div class="over" id="out" hidden><div class="sheet" id="outs"></div></div>
+</div>
+
+<video id="vid" playsinline preload="auto"></video>
+<input type="file" id="file" accept="video/*,.mp4,.mov,.m4v,.webm,.mkv" hidden>
+<div id="toast" role="status"></div>
+
+<script src="fx.js"></script><script src="ball.js"></script>
+<script src="counters.js"></script>
+<script src="hero-data.js"></script>
+<script src="lib/mediabunny.min.js"></script>
+<script src="spin.js"></script>
+<script src="track.js"></script>
+<script src="sound.js"></script>
+<script src="render.js"></script>
+<script src="export.js"></script>
+<script src="editor.js"></script>
+<script src="home.js"></script>
+</body>
+</html>

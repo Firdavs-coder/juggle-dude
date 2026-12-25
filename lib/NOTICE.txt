@@ -1,0 +1,5 @@
+Third-party code shipped with this site
+- YOLOX-nano model (Megvii, Apache-2.0) https://github.com/Megvii-BaseDetection/YOLOX
+- ONNX Runtime Web (Microsoft, MIT) https://github.com/microsoft/onnxruntime
+- Mediabunny and its AAC encoder (MPL-2.0; encoder contains FFmpeg code under LGPL-2.1) https://github.com/Vanilagy/mediabunny
+- Sound effects made with earshot https://github.com/Leonxlnx/earshot
